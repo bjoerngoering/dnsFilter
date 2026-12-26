@@ -1,0 +1,45 @@
+! Title: hna.de + bild.de extra rules
+! Description: Use together with filter.txt from this repository or with
+! https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt
+! Last modified: 26.12.2026
+!
+! Ad-Shield: re-injects blocked ads through its own servers.
+! Do NOT block html-load.com itself: bild.de loads html-load.com/sdk.js and redirects to
+! /adblockwall.html if it cannot be reached. hna.de is sent on from there to stg.html-load.com,
+! so blocking the subdomains and the other loader hosts keeps Ad-Shield off hna.de.
+! The FRITZ!Box ignores @@ exceptions and also blocks aliases (CNAME) of blocked hosts.
+||stg.html-load.com^
+||fb.html-load.com^
+||sdi.html-load.com^
+||content-loader.com^
+||sheepheath.me^
+! Do NOT add error-report.com: if Ad-Shield ever shows its "allow ads" notice, blocking
+! that host turns the notice into a browser dialog with a reload loop.
+! Do NOT block ast.bild.de (removed from filter.txt): bild.de waits up to 120 seconds for its
+! utag.js and then redirects to /adblockwall.html. Test by leaving a page open for 3 minutes.
+! Do NOT block 0.html-load.com to 9.html-load.com or t.html-load.com: with ast.bild.de allowed,
+! blocking them brings the redirect back within 10 seconds.
+!
+! Ippen Digital tracker script (Snowplow, reports to www.hna.de/bi/doop/) and Braze loader
+||idcdn.de^
+! Utiq telecom tracking
+||utiqcontent.com^
+! CleverPush: "Alle Breaking News" push overlay
+||cleverpush.com^
+||mycleverpush.com^
+! Video ads, ad creatives and ad measurement seen on hna.de articles
+||viralize.tv^
+||adtron.io^
+||adtron.network^
+||fwmrm.net^
+||articlegenius.ai^
+||adsdkprod.azureedge.net^
+||c.platform-media.net^
+!
+! bild.de: Axel Springer ad server, tracking endpoint and ad curation script
+||pba.adsrv.as^
+||affinity-track.prod.tech.as-nmt.de^
+||curation.deepthought.cloud^
+! Ad auctions on bild.de. AdGuard has ||prebid-*.rubiconproject.com^, but the FRITZ!Box does
+! not seem to apply rules with a wildcard.
+||prebid-server.rubiconproject.com^
